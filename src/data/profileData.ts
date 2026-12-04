@@ -166,6 +166,30 @@ export const translations = {
       ],
       projects: [
         {
+          name: "Bolsa Radar",
+          scope: "Análise de mercado e simulação de carteiras",
+          description: "Plataforma com cotações de ativos brasileiros e americanos, gráficos históricos, indicadores de volatilidade e simulações Long/Short. Inclui carteiras por conta e gestão de planos de acesso.",
+          stack: ["TypeScript", "React", "Bun", "Elysia", "PostgreSQL", "Prisma", "Better Auth"],
+        },
+        {
+          name: "Oficina ERP",
+          scope: "SaaS para oficinas automotivas",
+          description: "Sistema em desenvolvimento com cadastro de clientes e veículos, fluxo básico de ordens de serviço e interface responsiva com PWA. Inclui controle de acesso por perfis e unidades, autenticação multifator e auditoria.",
+          stack: ["TypeScript", "React", "Node.js", "PostgreSQL", "PWA", "Playwright"],
+        },
+        {
+          name: "KMS Estoque",
+          scope: "Estoque e produção",
+          description: "Aplicação para controlar materiais e produtos, com categorias e variações configuráveis. O consumo vinculado desconta insumos na produção; inclui ferramentas para estampas DTF e armazenamento de artes.",
+          stack: ["TypeScript", "Next.js", "React", "PostgreSQL", "Vercel Blob"],
+        },
+        {
+          name: "kau games",
+          scope: "Jogos sociais multiplayer",
+          description: "Biblioteca de jogos sociais para partidas presenciais e online, incluindo Infiltrado, Não Pode, Só no Hum e Nem a Pato. Utiliza salas com convites e comunicação entre participantes via PeerJS/WebRTC.",
+          stack: ["JavaScript", "PeerJS", "WebRTC", "Docker", "Nginx"],
+        },
+        {
           name: "CSRC Store",
           scope: "E-commerce de produtos físicos",
           description:
@@ -173,7 +197,7 @@ export const translations = {
           stack: ["TypeScript", "React", "Bun", "Elysia", "PostgreSQL", "Drizzle", "Playwright"],
         },
         {
-          name: "DocHub",
+          name: "Trackmed",
           scope: "Gestão de clínicas e atendimento",
           description:
             "Plataforma em desenvolvimento para reunir pacientes, profissionais, agenda e documentos clínicos. Cada clínica tem acesso aos próprios dados, com permissões específicas para administração e equipe médica.",
@@ -371,6 +395,30 @@ export const translations = {
       ],
       projects: [
         {
+          name: "Bolsa Radar",
+          scope: "Market analysis and portfolio simulation",
+          description: "Platform with Brazilian and US asset quotes, historical charts, volatility indicators, and Long/Short simulations. Includes account-based portfolios and access plan management.",
+          stack: ["TypeScript", "React", "Bun", "Elysia", "PostgreSQL", "Prisma", "Better Auth"],
+        },
+        {
+          name: "Oficina ERP",
+          scope: "SaaS for automotive workshops",
+          description: "System in development with customer and vehicle records, a basic service order workflow, and a responsive PWA interface. Includes role and branch access controls, multifactor authentication, and auditing.",
+          stack: ["TypeScript", "React", "Node.js", "PostgreSQL", "PWA", "Playwright"],
+        },
+        {
+          name: "KMS Estoque",
+          scope: "Inventory and production",
+          description: "Application for managing materials and products with configurable categories and variants. Linked consumption deducts materials during production; includes DTF print tools and artwork storage.",
+          stack: ["TypeScript", "Next.js", "React", "PostgreSQL", "Vercel Blob"],
+        },
+        {
+          name: "kau games",
+          scope: "Multiplayer party games",
+          description: "Library of social games for local and online play, including Infiltrado, Não Pode, Só no Hum, and Nem a Pato. Uses invitation-based rooms and peer communication through PeerJS/WebRTC.",
+          stack: ["JavaScript", "PeerJS", "WebRTC", "Docker", "Nginx"],
+        },
+        {
           name: "CSRC Store",
           scope: "Physical product e-commerce",
           description:
@@ -378,7 +426,7 @@ export const translations = {
           stack: ["TypeScript", "React", "Bun", "Elysia", "PostgreSQL", "Drizzle", "Playwright"],
         },
         {
-          name: "DocHub",
+          name: "Trackmed",
           scope: "Clinic and patient care management",
           description:
             "Platform in development bringing patients, practitioners, scheduling, and clinical documents together. Each clinic accesses its own data, with specific permissions for administrators and medical staff.",
