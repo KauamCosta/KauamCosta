@@ -30,7 +30,7 @@ Não foram publicados links de projetos sem visibilidade pública confirmada. Sc
 ## Pendências editoriais
 
 - PDFs de 08/12/2026 confirmados explicitamente pelo proprietário e incluídos sem modificar seu conteúdo, nos nomes públicos PT/EN esperados. Duas páginas por idioma, texto extraível e renderização inspecionada.
-- Foto obtida do perfil público LinkedIn `br.linkedin.com/in/kauamcosta/en`, convertida para WebP local sem ampliação. A fonte pública disponível tem 200 × 200 px; uma versão original maior melhoraria a nitidez em desktop.
+- A foto pública do LinkedIn (200 × 200 px) foi avaliada e depois substituída pela cópia local anterior de 460 × 460 px, conforme solicitação do proprietário após perda de nitidez. Não houve ampliação artificial.
 - E-mail `kauamcosta9@gmail.com` confirmado pelo proprietário e incluído no contato.
 - Permanecem opcionais: screenshots sanitizados, links públicos e maior detalhamento das contribuições individuais em projetos colaborativos.
 - O estado do Personal AI Agent baseia-se nos registros de implantação e homologação de novembro, não em acesso ao servidor privado durante esta auditoria. Nenhuma URL interna, identificador de infraestrutura ou credencial foi publicada.

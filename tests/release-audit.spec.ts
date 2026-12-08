@@ -67,3 +67,39 @@ test('approved contact, current project status and LinkedIn portrait', async ({ 
   await expect(portrait).toHaveAttribute('src', '/images/kauam-professional.webp');
   expect((await request.get('/images/kauam-professional.webp')).status()).toBe(200);
 });
+
+test('hero dimensions and resume control stay stable across languages', async ({ page }) => {
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/en');
+    await page.evaluate(() => document.fonts.ready);
+    const before = await page.locator('.hero').boundingBox();
+    const downloadBefore = await page.locator('.hero .resume-download').boundingBox();
+    const portraitBefore = await page.locator('.profile-visual').boundingBox();
+    await page.getByRole('button', { name: 'PT — Mudar para português' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    const after = await page.locator('.hero').boundingBox();
+    const downloadAfter = await page.locator('.hero .resume-download').boundingBox();
+    const portraitAfter = await page.locator('.profile-visual').boundingBox();
+    expect(Math.abs(before!.height - after!.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(downloadBefore!.width - downloadAfter!.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(downloadBefore!.y - downloadAfter!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(portraitBefore!.y - portraitAfter!.y)).toBeLessThanOrEqual(1);
+  }
+});
+
+test('resume language can be chosen independently and follows the site on switch', async ({ page }) => {
+  await page.goto('/en');
+  const control = page.locator('.hero .resume-download');
+  const download = control.getByRole('link', { name: 'Download CV', exact: true });
+  await control.getByRole('combobox', { name: 'CV language' }).selectOption('pt');
+  await expect(download).toHaveAttribute('href', '/resumes/Kauam_Costa_Curriculo_PT.pdf');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  const event = page.waitForEvent('download');
+  await download.click();
+  expect((await event).suggestedFilename()).toBe('Kauam_Costa_Curriculo_PT.pdf');
+  await page.getByRole('button', { name: 'PT — Mudar para português' }).click();
+  await expect(control.getByRole('combobox', { name: 'Idioma do currículo' })).toHaveValue('pt');
+  await page.getByRole('button', { name: 'EN — Switch to English' }).click();
+  await expect(control.getByRole('combobox', { name: 'CV language' })).toHaveValue('en');
+});

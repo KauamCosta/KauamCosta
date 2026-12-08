@@ -87,7 +87,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .hero-blueprint { position: absolute; right: -28px; bottom: -18px; color: rgba(255,255,255,.11); font-family: "IBM Plex Mono", monospace; font-size: clamp(70px, 11vw, 150px); font-weight: 600; line-height: .75; letter-spacing: -.1em; text-align: right; pointer-events: none; }
 .hero-content, .profile-visual { position: relative; z-index: 1; }
 .availability { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 30px; color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.availability > span { width: 9px; height: 9px; background: var(--accent-soft); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-soft) 17%, transparent); }
 .hero h1 { max-width: 850px; margin: 0; font-family: "Syne", sans-serif; font-size: clamp(48px, 7.1vw, 103px); line-height: .92; letter-spacing: -.065em; }
 .hero h1 em { display: block; color: var(--accent); font-style: normal; }
 .hero-role { margin: 28px 0 0; font-family: "Syne", sans-serif; font-size: clamp(18px, 2vw, 26px); font-weight: 700; }
@@ -301,4 +300,28 @@ summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
   .hero-actions .button-primary { flex-basis: 100%; }
   .expertise-grid { grid-template-columns: 1fr; }
   .project-entry { grid-template-columns: 1fr; }
+}
+/* Keep translated hero copy in a shared, content-sized footprint. */
+.stable-copy { display: grid; }
+.stable-copy > span { grid-area: 1 / 1; }
+.stable-copy-reserve { visibility: hidden; pointer-events: none; user-select: none; }
+.stable-copy-reserve::before { content: attr(data-copy); }
+.hero .availability { display: grid; }
+.hero-content > .hero-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hero-content > .hero-actions .button { min-width: 0; padding-inline: 10px; font-size: 13px; }
+.hero-content > .hero-actions .button-primary { grid-column: auto; }
+.resume-download { display: grid; grid-template-columns: minmax(0, 1fr) 68px; width: 300px; max-width: 100%; gap: 0; margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.resume-download .resume-link { min-width: 0; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 0; justify-content: flex-start; gap: 10px; color: var(--text); transform: none; font-size: 13px; }
+.resume-link:hover { background: var(--surface-soft); }
+.resume-format { margin-left: auto; color: var(--muted); font: 10px "IBM Plex Mono", monospace; }
+.resume-language { min-width: 0; width: 100%; min-height: 48px; height: 100%; align-self: stretch; padding: 0 10px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: var(--surface-soft); color: var(--text); font: 600 12px "IBM Plex Sans", sans-serif; cursor: pointer; }
+.resume-download :focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.theme-button { min-width: 92px; }
+@media (max-width: 1200px) {
+  .hero-content > .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .hero-content > .hero-actions .button { width: 100%; }
+  .hero-content > .hero-actions .button-primary { grid-column: auto; }
+  .theme-button { min-width: 44px; }
 }

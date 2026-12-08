@@ -126,3 +126,13 @@ Não restam pendências bloqueantes dos itens solicitados. Recomendações:
 4. Screenshots sanitizados e links públicos de estudos de caso continuam opcionais. Nenhum dado privado foi usado para preencher esses campos.
 
 Não foi alterada a configuração de branch protection. O CI está executando e aprovou a versão funcional; exigir seu sucesso antes de novos pushes/merges depende da política de proteção do repositório.
+
+## Ajuste posterior: currículo, estabilidade bilíngue e foto
+
+Após revisão visual do proprietário, o download foi consolidado em um controle de tamanho estável: botão com ícone/PDF e seletor PT/EN. O idioma do arquivo pode ser escolhido independentemente; trocar o idioma do site redefine o seletor para o idioma correspondente. Os links duplicados foram removidos da Hero e do Contato.
+
+A Hero reserva o espaço da maior tradução por meio de sobreposição em CSS Grid, sem altura fixa, recorte ou redução da tipografia. Testes nos quatro projetos de navegador confirmam diferença máxima de 1 px na altura da Hero, posição da foto e posição/largura do controle de currículo entre PT/EN, em 360, 768 e 1440 px.
+
+A imagem pública do LinkedIn de 200 × 200 px foi substituída pela cópia local anterior de 460 × 460 px após constatação de perda de nitidez. O caminho público permanece /images/kauam-professional.webp; o arquivo foi restaurado sem ampliação artificial.
+
+Validação local após o ajuste: lint, typecheck e build aprovados; **98 testes passaram, 2 capturas redundantes ignoradas**, em 47,8 s. Inclui axe nos dois temas e idiomas, downloads e seleção independente do PDF, além da nova verificação geométrica de estabilidade. Os relatórios Lighthouse e a auditoria de 90 testes acima são evidências históricas da versão 2d91c26 e não foram atribuídos a este ajuste visual.
