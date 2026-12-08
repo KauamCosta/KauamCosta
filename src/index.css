@@ -58,16 +58,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
   backdrop-filter: blur(18px);
 }
 .brand { display: inline-flex; align-items: center; width: max-content; color: var(--text); }
-.brand-logo { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
-.brand-mark { display: block; width: 44px; height: 44px; flex: 0 0 auto; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--accent) 18%, transparent)); }
-.brand-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.brand-glyph, .brand-crest { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: square; stroke-linejoin: miter; }
-.brand-crest { stroke: color-mix(in srgb, var(--line) 72%, transparent); stroke-width: 1; }
-.brand-glyph { stroke-width: 4.5; transition: stroke 180ms ease; }
-.brand-glyph-c { stroke: var(--accent); }
-.brand-glyph-k { stroke: currentColor; }
-.brand-wordmark { margin-right: -.22em; font-family: "Syne", sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .22em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-.brand:hover .brand-glyph-c { stroke: var(--accent-soft); }
+.brand-logo { display: inline-flex; align-items: center; gap: 12px; }
+.brand-mark { display: block; width: 44px; height: 44px; flex: 0 0 auto; }
+.brand-mark svg { display: block; width: 100%; height: 100%; }
+.brand-glyph-c { fill: var(--accent); }
+.brand-glyph-k { fill: currentColor; }
+.brand-wordmark { font-family: "Syne", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; }
 .topbar nav { display: flex; align-items: center; gap: 30px; }
 .topbar nav a { position: relative; color: var(--muted); font-size: 13px; font-weight: 600; }
 .topbar nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -7px; height: 2px; background: var(--text); transition: right 180ms ease; }
@@ -219,9 +215,9 @@ footer a { color: #aabaff; font-size: 13px; font-weight: 800; }
 @media (max-width: 620px) {
   .topbar { min-height: 66px; padding: 12px 18px; }
   .theme-label { display: none; }
-  .brand-logo { gap: 1px; }
-  .brand-mark { width: 38px; height: 38px; }
-  .brand-wordmark { font-size: 7px; letter-spacing: .16em; }
+  .brand-logo { gap: 9px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-wordmark { font-size: 12px; letter-spacing: -.035em; }
   .hero { min-height: auto; padding: 64px 22px 76px; }
   .hero::before { height: 360px; }
   .hero-blueprint { right: -8px; bottom: 18px; font-size: 72px; }
