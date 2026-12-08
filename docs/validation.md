@@ -136,3 +136,5 @@ A Hero reserva o espaço da maior tradução por meio de sobreposição em CSS G
 A imagem pública do LinkedIn de 200 × 200 px foi substituída pela cópia local anterior de 460 × 460 px após constatação de perda de nitidez. O caminho público permanece /images/kauam-professional.webp; o arquivo foi restaurado sem ampliação artificial.
 
 Validação local após o ajuste: lint, typecheck e build aprovados; **98 testes passaram, 2 capturas redundantes ignoradas**, em 47,8 s. Inclui axe nos dois temas e idiomas, downloads e seleção independente do PDF, além da nova verificação geométrica de estabilidade. Os relatórios Lighthouse e a auditoria de 90 testes acima são evidências históricas da versão 2d91c26 e não foram atribuídos a este ajuste visual.
+
+Verificação pós-publicação deste ajuste em https://kau.one: os oito cenários de estabilidade bilíngue e seleção independente do PDF passaram nos quatro projetos de navegador. O navegador também confirmou a foto com largura natural de 460 px e os novos assets publicados.

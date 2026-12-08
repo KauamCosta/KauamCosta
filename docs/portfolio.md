@@ -52,7 +52,7 @@ public/resumes/Kauam_Costa_Resume_EN.pdf
 public/images/kauam-professional.webp
 ```
 
-O Vite detecta os arquivos ao iniciar dev/build. Reinicie o dev ou gere novo build depois de adicioná-los. Sem PDFs, não há links de download. A foto do LinkedIn está em public/images/kauam-professional.webp; a versão pública disponível tem 200 × 200 px. Os PDFs definitivos de 08/12/2026 estão incluídos nos caminhos acima. Screenshots de projetos devem ser sanitizados e descritos nos dois idiomas.
+O Vite detecta os arquivos ao iniciar dev/build. Reinicie o dev ou gere novo build depois de adicioná-los. Sem PDFs, não há links de download. A foto em public/images/kauam-professional.webp usa a cópia anterior de 460 × 460 px, restaurada após a versão pública do LinkedIn de 200 × 200 px apresentar perda de nitidez. Os PDFs definitivos de 08/12/2026 estão incluídos nos caminhos acima. Screenshots de projetos devem ser sanitizados e descritos nos dois idiomas.
 
 ## CI e promoção
 
