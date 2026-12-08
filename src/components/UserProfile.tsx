@@ -169,6 +169,7 @@ const UserProfile = ({ initialLanguage = 'en' }: { initialLanguage?: Language })
               <div className="section-heading"><p>{language === 'pt' ? 'Vamos conversar' : 'Let’s connect'}</p><h2>{language === 'pt' ? 'Contato' : 'Contact'}</h2></div>
               <p className="projects-intro">{language === 'pt' ? 'Disponível para oportunidades remotas no Brasil e no exterior.' : 'Available for remote opportunities in Brazil and internationally.'}</p>
               <p>Curitiba, Paraná, {language === 'pt' ? 'Brasil' : 'Brazil'} · UTC−3</p>
+              <p><a href={`mailto:${identity.email}`}>{identity.email}</a></p>
               <div className="hero-actions"><a className="button button-primary" href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalArrow /></a><a className="button button-secondary" href={identity.github} target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a></div>
               <ResumeDownload language={language} />
             </section>

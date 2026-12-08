@@ -16,7 +16,7 @@ Revisão: 8 de dezembro de 2026. O briefing do proprietário fundamenta as métr
 | Projeto | Evidência consultada | Limites |
 | --- | --- | --- |
 | DocHub | README, manifests, testes de API e clínicos do checkout dochub | README ainda usa Trackmed; briefing autoriza DocHub. Não publicar dados clínicos ou URLs internas. |
-| Personal AI Agent | README; core/security; ai/ollama; testes de Telegram, identidade, permissões, agendamento e jobs | AES-256-GCM e Ollama presentes. README descreve fundação sem bot em produção. |
+| Personal AI Agent | Código de segurança/Ollama, testes e registros de release de novembro de 2026 | Piloto privado implantado, Telegram e painel administrativo homologados. README do projeto está desatualizado. Integração de IA implementada; inferência real não foi revalidada nesta auditoria. |
 | CSRC Store | Manifests e scripts do checkout csrc-store | Playwright e testes de integração presentes. Sem métricas comerciais. |
 | CSRC | Conteúdo anterior, briefing, schema com organizações e eventos | Checkout CSRC tem README de CSRC Store. Não inferir funcionalidades novas desse checkout; confirmar referência do SaaS original. |
 | Bolsa Radar | Manifest, domínio e scripts de validação do checkout bolsa-radar | Scripts não provam aprovação de testes nem precisão financeira certificada. |
@@ -29,10 +29,10 @@ Não foram publicados links de projetos sem visibilidade pública confirmada. Sc
 
 ## Pendências editoriais
 
-1. PDFs definitivos PT/EN, conforme nomes no README.
-2. Foto profissional atualizada; a atual é a foto pública já usada pelo site, otimizada localmente.
-3. Screenshots sanitizados e links públicos por projeto.
-4. Confirmar status/datas e detalhar contribuições individuais em projetos colaborativos.
-5. E-mail profissional, caso deseje publicá-lo. Nenhum telefone, endereço residencial ou salário foi adicionado.
+- PDFs de 08/12/2026 confirmados explicitamente pelo proprietário e incluídos sem modificar seu conteúdo, nos nomes públicos PT/EN esperados. Duas páginas por idioma, texto extraível e renderização inspecionada.
+- Foto obtida do perfil público LinkedIn `br.linkedin.com/in/kauamcosta/en`, convertida para WebP local sem ampliação. A fonte pública disponível tem 200 × 200 px; uma versão original maior melhoraria a nitidez em desktop.
+- E-mail `kauamcosta9@gmail.com` confirmado pelo proprietário e incluído no contato.
+- Permanecem opcionais: screenshots sanitizados, links públicos e maior detalhamento das contribuições individuais em projetos colaborativos.
+- O estado do Personal AI Agent baseia-se nos registros de implantação e homologação de novembro, não em acesso ao servidor privado durante esta auditoria. Nenhuma URL interna, identificador de infraestrutura ou credencial foi publicada.
 
 O domínio https://kau.one foi confirmado pelo proprietário. O certificado Confea teve sua URL corrigida de /sites/default/files/uploads-imce/ para /midias/uploads-imce/, encontrada na página oficial dos anais. Os nove destinos únicos de certificados/publicações responderam HTTP 200; HTTP 200 no Google Drive não garante permissões de download para todos os visitantes.

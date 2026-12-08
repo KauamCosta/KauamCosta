@@ -52,7 +52,7 @@ public/resumes/Kauam_Costa_Resume_EN.pdf
 public/images/kauam-professional.webp
 ```
 
-O Vite detecta os arquivos ao iniciar dev/build. Reinicie o dev ou gere novo build depois de adicioná-los. Sem PDFs, não há links de download. A foto pública já usada no site foi otimizada em public/images/kauam-profile.webp (~20 KB), aguardando a nova foto profissional. Screenshots de projetos devem ser sanitizados e descritos nos dois idiomas.
+O Vite detecta os arquivos ao iniciar dev/build. Reinicie o dev ou gere novo build depois de adicioná-los. Sem PDFs, não há links de download. A foto do LinkedIn está em public/images/kauam-professional.webp; a versão pública disponível tem 200 × 200 px. Os PDFs definitivos de 08/12/2026 estão incluídos nos caminhos acima. Screenshots de projetos devem ser sanitizados e descritos nos dois idiomas.
 
 ## CI e promoção
 
@@ -61,3 +61,19 @@ O Vite detecta os arquivos ao iniciar dev/build. Reinicie o dev ou gere novo bui
 Antes de promover, configure o job validate como check obrigatório na proteção da branch e condicione o deploy externo a esse check. Essas configurações remotas não foram alteradas. O host deve servir arquivos estáticos antes de fallback SPA; por exemplo, Nginx: `try_files $uri $uri/ $uri.html =404`. Validar /pt, /en, assets e metadados em homologação antes de aprovar produção. Hosts que sempre retornam o HTML raiz perdem o SEO localizado.
 
 Consulte docs/content-evidence.md para fontes e pendências e docs/validation.md para resultados reais. axe e Lighthouse não certificam conformidade WCAG integral; recomenda-se revisão manual com leitores de tela e métricas de campo após publicação aprovada.
+
+## Auditoria em produção
+
+A mesma suíte pode executar contra um domínio real, sem iniciar servidor local:
+
+```powershell
+$env:PLAYWRIGHT_BASE_URL='https://kau.one'
+pnpm test
+Remove-Item Env:PLAYWRIGHT_BASE_URL
+$env:AUDIT_URL='https://kau.one/en'
+$env:AUDIT_OUTPUT_DIR='artifacts/production'
+pnpm audit:performance
+Remove-Item Env:AUDIT_URL,Env:AUDIT_OUTPUT_DIR
+```
+
+Os relatórios remotos ficam separados em artifacts/production. Os testes de download comparam o SHA-256 publicado com os PDFs aprovados no checkout e verificam o evento real de download do navegador. Use apenas o domínio que deseja auditar; a suíte navega, alterna preferências e baixa arquivos públicos, sem enviar formulários de contato.

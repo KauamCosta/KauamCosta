@@ -4,6 +4,7 @@ export const identity = {
   name: 'Kauam da Silva Costa',
   linkedin: 'https://www.linkedin.com/in/kauamcosta/',
   github: 'https://github.com/KauamCosta',
+  email: 'kauamcosta9@gmail.com',
   // Production origin confirmed by the portfolio owner.
   origin: (import.meta.env?.VITE_SITE_URL || 'https://kau.one').replace(/\/$/, ''),
   portrait: typeof __PORTRAIT_PATH__ === 'undefined' ? '/images/kauam-profile.webp' : __PORTRAIT_PATH__,

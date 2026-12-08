@@ -23,11 +23,11 @@ test('language switch persists on root and keeps localized metadata', async ({ p
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('first visit follows browser language with English fallback', async ({ browser }) => {
+test('first visit follows browser language with English fallback', async ({ browser, baseURL }) => {
   for (const [locale, expected] of [['pt-BR', 'pt-BR'], ['es-ES', 'en']]) {
     const context = await browser.newContext({ locale });
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4173/');
+    await page.goto(baseURL!);
     await expect(page.locator('html')).toHaveAttribute('lang', expected);
     await context.close();
   }
@@ -133,9 +133,10 @@ test('desktop and mobile screenshots', async ({ page }, testInfo) => {
   await page.evaluate(() => document.fonts.ready);
   const portrait = page.getByRole('img', { name: 'Kauam da Silva Costa' });
   if (await portrait.count()) await portrait.evaluate((img: HTMLImageElement) => img.decode());
-  await page.screenshot({ path: `artifacts/${testInfo.project.name}-dark.png`, fullPage: true, animations: 'disabled' });
+  const directory = process.env.PLAYWRIGHT_BASE_URL ? 'artifacts/production' : 'artifacts';
+  await page.screenshot({ path: `${directory}/${testInfo.project.name}-dark.png`, fullPage: true, animations: 'disabled' });
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  await page.screenshot({ path: `artifacts/${testInfo.project.name}-light.png`, fullPage: true, animations: 'disabled' });
+  await page.screenshot({ path: `${directory}/${testInfo.project.name}-light.png`, fullPage: true, animations: 'disabled' });
 });
 
 
@@ -157,10 +158,10 @@ test('preferences remain usable when storage is blocked', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('localized content renders with JavaScript disabled', async ({ browser }) => {
+test('localized content renders with JavaScript disabled', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4173/pt');
+  await page.goto(new URL('/pt', baseURL).href);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Desenvolvo software confiável, não apenas testes automatizados.');
   const summary = page.locator('.project-entry summary').first();
   await summary.click();
