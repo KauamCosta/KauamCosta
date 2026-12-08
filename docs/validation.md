@@ -138,3 +138,9 @@ A imagem pública do LinkedIn de 200 × 200 px foi substituída pela cópia loca
 Validação local após o ajuste: lint, typecheck e build aprovados; **98 testes passaram, 2 capturas redundantes ignoradas**, em 47,8 s. Inclui axe nos dois temas e idiomas, downloads e seleção independente do PDF, além da nova verificação geométrica de estabilidade. Os relatórios Lighthouse e a auditoria de 90 testes acima são evidências históricas da versão 2d91c26 e não foram atribuídos a este ajuste visual.
 
 Verificação pós-publicação deste ajuste em https://kau.one: os oito cenários de estabilidade bilíngue e seleção independente do PDF passaram nos quatro projetos de navegador. O navegador também confirmou a foto com largura natural de 460 px e os novos assets publicados.
+
+## Refinamento da hierarquia e menu próprio
+
+A Hero passou a ter apenas projetos e currículo. Contato foi mantido na navegação principal; LinkedIn/GitHub ficam em Contato como links discretos. O select nativo e o rótulo PDF foram removidos. O botão de download usa o idioma do site; sua seta abre um menu próprio com downloads diretos em português e inglês, navegação por setas/Home/End, Escape e fechamento ao sair/clicar fora.
+
+Lint, typecheck e build aprovados; **98 testes locais passaram e 2 capturas redundantes foram ignoradas**, em 45,7 s. O axe foi executado com o menu aberto nos dois temas/idiomas. O teste de estabilidade da Hero permanece aprovado em 360, 768 e 1440 px. A foto de 460 × 460 px foi preservada.

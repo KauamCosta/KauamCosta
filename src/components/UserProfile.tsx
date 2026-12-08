@@ -68,7 +68,7 @@ const UserProfile = ({ initialLanguage = 'en' }: { initialLanguage?: Language })
       <header className="topbar">
         <a className="brand" href="#top" aria-label={language === "pt" ? "Kauam Costa — Ir para o início" : "Kauam Costa — Go to the top"}><BrandLogo /></a>
         <nav aria-label={language === "pt" ? "Navegação principal" : "Main navigation"}>
-          {navigation.slice(1, 4).map(([label, id]) => <a key={id} href={`#${id}`}>{id === sectionIds.projects ? (language === "pt" ? "Projetos" : "Projects") : id === sectionIds.experience ? (language === "pt" ? "Experiência" : "Experience") : label}</a>)}
+          {[...navigation.slice(1, 4), navigation[navigation.length - 1]].map(([label, id]) => <a key={id} href={`#${id}`}>{id === sectionIds.projects ? (language === "pt" ? "Projetos" : "Projects") : id === sectionIds.experience ? (language === "pt" ? "Experiência" : "Experience") : label}</a>)}
         </nav>
         <div className="toolbar"><LanguageToggle language={language} setLanguage={setLanguage} /><ThemeToggle language={language} /></div>
       </header>
@@ -85,11 +85,8 @@ const UserProfile = ({ initialLanguage = 'en' }: { initialLanguage?: Language })
             <dl className="hero-metrics">{metrics.slice(0, 3).map(metric => <div key={metric.id}><dt><span className="stable-copy"><span>{metric.label[language]}</span><span aria-hidden="true" className="stable-copy-reserve" data-copy={metric.label[language === 'pt' ? 'en' : 'pt']} /></span><small>{metric.company}</small></dt><dd>{metric.value}</dd></div>)}</dl>
             <div className="hero-actions">
               <a className="button button-primary" href="#projetos"><span className="stable-copy"><span>{language === "pt" ? "Conheça meu trabalho" : "Explore my work"}</span><span aria-hidden="true" className="stable-copy-reserve" data-copy={language === "pt" ? "Explore my work" : "Conheça meu trabalho"} /></span><span aria-hidden="true">↓</span></a>
-              <a className="button button-secondary" href="https://www.linkedin.com/in/kauamcosta/" target="_blank" rel="noreferrer">LinkedIn <ExternalArrow /></a>
-              <a className="button button-secondary" href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a>
-              <a className="button button-secondary" href="#contato">{language === 'pt' ? 'Contato' : 'Contact'}</a>
+              <ResumeDownload key={language} language={language} />
             </div>
-            <ResumeDownload key={language} language={language} />
           </div>
           <aside className="profile-visual" aria-label={language === "pt" ? "Resumo do perfil" : "Profile overview"}>
             {!portraitFailed && <div className="portrait-frame"><img src={identity.portrait ?? identity.portraitFallback} width="460" height="460" fetchPriority="high" onError={() => setPortraitFailed(true)} alt={identity.name} /></div>}
@@ -171,7 +168,7 @@ const UserProfile = ({ initialLanguage = 'en' }: { initialLanguage?: Language })
               <p className="projects-intro">{language === 'pt' ? 'Disponível para oportunidades remotas no Brasil e no exterior.' : 'Available for remote opportunities in Brazil and internationally.'}</p>
               <p>Curitiba, Paraná, {language === 'pt' ? 'Brasil' : 'Brazil'} · UTC−3</p>
               <p><a href={`mailto:${identity.email}`}>{identity.email}</a></p>
-              <div className="hero-actions"><a className="button button-primary" href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalArrow /></a><a className="button button-secondary" href={identity.github} target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a></div>
+              <div className="contact-links"><a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalArrow /></a><a href={identity.github} target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a></div>
               <ResumeDownload key={language} language={language} />
             </section>
           </div>

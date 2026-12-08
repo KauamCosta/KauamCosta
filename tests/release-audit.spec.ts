@@ -88,18 +88,28 @@ test('hero dimensions and resume control stay stable across languages', async ({
   }
 });
 
-test('resume language can be chosen independently and follows the site on switch', async ({ page }) => {
+test('custom resume menu supports download, keyboard and language changes', async ({ page }) => {
   await page.goto('/en');
   const control = page.locator('.hero .resume-download');
-  const download = control.getByRole('link', { name: 'Download CV', exact: true });
-  await control.getByRole('combobox', { name: 'CV language' }).selectOption('pt');
-  await expect(download).toHaveAttribute('href', '/resumes/Kauam_Costa_Curriculo_PT.pdf');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  const trigger = control.getByRole('button', { name: 'Other CV languages' });
+  await expect(control.locator('select')).toHaveCount(0);
+  await trigger.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(control.getByRole('menuitem', { name: 'Português', exact: true })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(control.getByRole('menuitem', { name: 'English', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await trigger.click();
   const event = page.waitForEvent('download');
-  await download.click();
+  await control.getByRole('menuitem', { name: 'Português', exact: true }).click();
   expect((await event).suggestedFilename()).toBe('Kauam_Costa_Curriculo_PT.pdf');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(control.getByRole('link', { name: 'Download CV', exact: true })).toHaveAttribute('href', '/resumes/Kauam_Costa_Resume_EN.pdf');
+  await trigger.click();
+  await page.getByRole('heading', { level: 1 }).click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('button', { name: 'PT — Mudar para português' }).click();
-  await expect(control.getByRole('combobox', { name: 'Idioma do currículo' })).toHaveValue('pt');
-  await page.getByRole('button', { name: 'EN — Switch to English' }).click();
-  await expect(control.getByRole('combobox', { name: 'CV language' })).toHaveValue('en');
+  await expect(control.getByRole('link', { name: 'Baixar currículo', exact: true })).toHaveAttribute('href', '/resumes/Kauam_Costa_Curriculo_PT.pdf');
 });
