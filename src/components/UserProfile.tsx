@@ -4,13 +4,17 @@ import ThemeToggle from "./ThemeToggle";
 import BrandLogo from "./BrandLogo";
 import { translations, type Experience, type Language } from "../data/profileData";
 
+import { identity, hero, metrics, summaries, expertise, professionalExperience } from '../data/portfolio';
+import { caseStudies } from '../data/caseStudies';
+import { applyMetadata } from '../lib/seo';
+import { ResumeDownload } from './ResumeDownload';
+import { ProjectCaseStudy } from './ProjectCaseStudy';
+
 const sectionIds = { about: "sobre", experience: "experiencia", projects: "projetos", education: "formacao", certifications: "certificacoes", publications: "publicacoes" };
 const ExternalArrow = () => <span aria-hidden="true">↗</span>;
 
 const ExperienceItem = ({ job, language, isCurrent }: { job: Experience; language: Language; isCurrent: boolean }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const needsTruncation = job.description.length > 420;
-  const description = needsTruncation && !isExpanded ? `${job.description.substring(0, 420).trim()}…` : job.description;
+  const [intro, ...details] = job.description.split('\n\n');
 
   return (
     <article className="timeline-item">
@@ -27,43 +31,43 @@ const ExperienceItem = ({ job, language, isCurrent }: { job: Experience; languag
           <time>{job.period}</time>
         </div>
         <div className="job-meta"><span>{job.type}</span><span>{job.location}</span></div>
-        {description && <p className="job-description">{description}</p>}
-        {needsTruncation && (
-          <button type="button" className="text-button" aria-expanded={isExpanded} onClick={() => setIsExpanded((expanded) => !expanded)}>
-            {isExpanded ? translations[language].seeLess : translations[language].seeMore}
-            <span aria-hidden="true">{isExpanded ? " ↑" : " ↓"}</span>
-          </button>
-        )}
+        <p className="job-description">{intro}</p>
+        {details.length > 0 && <details className="experience-details"><summary>{language === 'pt' ? 'Contribuições e contexto técnico' : 'Contributions and technical context'}<span className="sr-only">: {job.company}</span></summary>{details.map(paragraph => <p key={paragraph} className="job-description">{paragraph}</p>)}</details>}
       </div>
     </article>
   );
 };
 
-const UserProfile = () => {
-  const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window === "undefined") return "pt";
-    return localStorage.getItem("language") === "en" ? "en" : "pt";
-  });
-
+const UserProfile = ({ initialLanguage = 'en' }: { initialLanguage?: Language }) => {
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
+  const [portraitFailed, setPortraitFailed] = useState(false);
+  const setLanguage = (next: Language) => {
+    setLanguageState(next);
+    history.replaceState(null, '', `/${next}${location.hash}`);
+    try { localStorage.setItem('language', next); } catch { /* Storage is optional. */ }
+  };
   useEffect(() => {
-    localStorage.setItem("language", language);
-    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
-  }, [language]);
-
+    if (/^\/(pt|en)\/?$/.test(location.pathname)) return;
+    let next: Language = navigator.languages?.[0]?.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    try {
+      const saved = localStorage.getItem('language');
+      if (saved === 'pt' || saved === 'en') next = saved;
+    } catch { /* Use browser language when storage is blocked. */ }
+    setLanguageState(next);
+  }, []);
+  useEffect(() => { applyMetadata(language); }, [language]);
   const copy = translations[language];
   const profile = copy.profile;
-  const skills = profile.headline.split(" | ").map((skill) => skill.trim());
-  const summaryBlocks = profile.summary.split("\n\n");
-  const achievementLines = summaryBlocks.slice(1).flatMap((block) => block.split("\n")).filter((line) => line.trim().startsWith("-")).map((line) => line.replace(/^[-•]\s*/, ""));
-  const navigation = [[copy.about, sectionIds.about], [copy.experience, sectionIds.experience], [copy.projects, sectionIds.projects], [copy.education, sectionIds.education], [copy.certifications, sectionIds.certifications], [copy.publications, sectionIds.publications]];
+  const intro = hero[language];
+  const navigation = [[language === 'pt' ? 'Conquistas' : 'Highlights', 'conquistas'], [copy.about, sectionIds.about], [copy.experience, sectionIds.experience], [copy.projects, sectionIds.projects], [language === 'pt' ? 'Competências técnicas' : 'Technical expertise', 'competencias'], [copy.education, sectionIds.education], [copy.certifications, sectionIds.certifications], [copy.publications, sectionIds.publications], [language === 'pt' ? 'Contato' : 'Contact', 'contato']];
 
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#conteudo">{language === "pt" ? "Pular para o conteúdo" : "Skip to content"}</a>
+      <a tabIndex={0} className="skip-link" href="#conteudo">{language === "pt" ? "Pular para o conteúdo" : "Skip to content"}</a>
       <header className="topbar">
         <a className="brand" href="#top" aria-label={language === "pt" ? "Ir para o início" : "Go to the top"}><BrandLogo /></a>
         <nav aria-label={language === "pt" ? "Navegação principal" : "Main navigation"}>
-          {navigation.slice(0, 3).map(([label, id]) => <a key={id} href={`#${id}`}>{id === sectionIds.projects ? (language === "pt" ? "Projetos" : "Projects") : id === sectionIds.experience ? (language === "pt" ? "Experiência" : "Experience") : label}</a>)}
+          {navigation.slice(1, 4).map(([label, id]) => <a key={id} href={`#${id}`}>{id === sectionIds.projects ? (language === "pt" ? "Projetos" : "Projects") : id === sectionIds.experience ? (language === "pt" ? "Experiência" : "Experience") : label}</a>)}
         </nav>
         <div className="toolbar"><LanguageToggle language={language} setLanguage={setLanguage} /><ThemeToggle language={language} /></div>
       </header>
@@ -72,18 +76,22 @@ const UserProfile = () => {
         <section className="hero" aria-labelledby="profile-name">
           <div className="hero-blueprint" aria-hidden="true">QUALITY<br />BUILT IN</div>
           <div className="hero-content">
-            <div className="availability"><span aria-hidden="true" />{language === "pt" ? "Engenharia de software e qualidade" : "Software engineering and quality"}</div>
-            <h1 id="profile-name">{profile.firstName} <em>{profile.lastName}</em></h1>
-            <p className="hero-role">{skills[0]}</p>
-            <p className="hero-intro">{language === "pt" ? "Desenvolvo aplicações e automação de testes, conectando experiência de uso, APIs e dados. Conheça meu trabalho em e-commerce, saúde, comunicação e automobilismo." : "I build applications and test automation, connecting user experience, APIs, and data. Explore my work in e-commerce, healthcare, communication, and motorsport."}</p>
+            <div className="availability">{intro.category}</div>
+            <p className="profile-name">{identity.name}</p>
+            <h1 id="profile-name">{intro.title}</h1>
+            <p className="hero-role">{intro.headline}</p>
+            <p className="hero-intro">{intro.description}</p>
+            <dl className="hero-metrics">{metrics.slice(0, 3).map(metric => <div key={metric.id}><dt>{metric.label[language]}<small>{metric.company}</small></dt><dd>{metric.value}</dd></div>)}</dl>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projetos">{language === "pt" ? "Explorar projetos" : "Explore projects"} <span aria-hidden="true">↓</span></a>
+              <a className="button button-primary" href="#projetos">{language === "pt" ? "Conheça meu trabalho" : "Explore my work"} <span aria-hidden="true">↓</span></a>
               <a className="button button-secondary" href="https://www.linkedin.com/in/kauamcosta/" target="_blank" rel="noreferrer">LinkedIn <ExternalArrow /></a>
               <a className="button button-secondary" href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a>
+              <a className="button button-secondary" href="#contato">{language === 'pt' ? 'Contato' : 'Contact'}</a>
             </div>
+            <ResumeDownload language={language} />
           </div>
           <aside className="profile-visual" aria-label={language === "pt" ? "Resumo do perfil" : "Profile overview"}>
-            <div className="portrait-frame"><img src={`https://github.com/${profile.github}.png`} alt={`${profile.firstName} ${profile.lastName}`} /></div>
+            {!portraitFailed && <div className="portrait-frame"><img src={identity.portrait ?? identity.portraitFallback} width="640" height="724" fetchPriority="high" onError={() => setPortraitFailed(true)} alt={identity.name} /></div>}
             <div className="profile-stamp"><span className="stamp-label">{language === "pt" ? "Localização" : "Location"}</span><strong>{profile.location}</strong></div>
             <div className="quality-trace" aria-label={language === "pt" ? "Áreas de especialidade" : "Areas of expertise"}>
               <div><span>API</span><strong>{language === "pt" ? "TESTES" : "TESTING"}</strong></div>
@@ -108,38 +116,28 @@ const UserProfile = () => {
           </div></aside>
 
           <div className="main-column">
+            <section id="conquistas" className="content-section">
+              <div className="section-heading"><p>{language === 'pt' ? 'Impacto em contexto' : 'Impact in context'}</p><h2>{language === 'pt' ? 'Conquistas profissionais' : 'Career highlights'}</h2></div>
+              <div className="achievement-grid">{metrics.slice(1).map(metric => <article key={metric.id}><p className="metric-company">{metric.company}</p><h3><span className="metric-value">{metric.value}</span>{metric.label[language]}</h3><p>{metric.context[language]}</p></article>)}</div>
+            </section>
             <section id={sectionIds.about} className="content-section about-section">
-              <div className="section-heading"><p>{language === "pt" ? "Visão geral" : "Overview"}</p><h2>{copy.about}</h2></div>
-              <p className="lead-copy">{summaryBlocks[0]}</p>
-              <div className="achievement-grid">
-                {achievementLines.map((achievement) => {
-                  const [title, ...body] = achievement.split(":");
-                  return <article key={achievement}><h3>{title}</h3><p>{body.join(":").trim()}</p></article>;
-                })}
-              </div>
-              <div className="skill-cloud" aria-label={copy.skills}>{skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+              <div className="section-heading"><p>{language === 'pt' ? 'Engenharia orientada à qualidade' : 'Quality-driven engineering'}</p><h2>{copy.about}</h2></div>
+              <div className="summary-copy">{summaries[language].map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
             </section>
 
             <section id={sectionIds.experience} className="content-section">
               <div className="section-heading"><p>{language === "pt" ? "Trajetória" : "Career trace"}</p><h2>{copy.experience}</h2></div>
-              <div className="timeline">{profile.experience.map((job, index) => <ExperienceItem key={`${job.company}-${job.period}`} job={job} language={language} isCurrent={index === 0} />)}</div>
+              <div className="timeline">{professionalExperience(language).map((job, index) => <ExperienceItem key={`${job.company}-${job.period}`} job={job} language={language} isCurrent={index === 0} />)}</div>
             </section>
 
             <section id={sectionIds.projects} className="content-section projects-section">
               <div className="section-heading"><p>{language === "pt" ? "Engenharia aplicada" : "Applied engineering"}</p><h2>{copy.projects}</h2></div>
-              <p className="projects-intro">
-                {language === "pt"
-                  ? "Do catálogo de uma loja à rotina de uma clínica: conheça cada projeto e as tecnologias utilizadas."
-                  : "From a store catalog to a clinic's daily workflow: explore each project's purpose and the technologies used."}
-              </p>
-              <div className="project-ledger">
-                {profile.projects.map((project) => (
-                  <article key={project.name} className="project-entry">
-                    <div className="project-system"><h3>{project.name}</h3><small>{project.scope}</small></div>
-                    <div className="project-body"><p>{project.description}</p><div className="project-stack">{project.stack.map((technology) => <span key={technology}>{technology}</span>)}</div></div>
-                  </article>
-                ))}
-              </div>
+              <p className="projects-intro">{language === 'pt' ? 'Projetos próprios e colaborativos. Decisões de arquitetura, desafios e práticas de qualidade além da atuação profissional em QA.' : 'Personal and collaborative projects. Architecture decisions, engineering challenges, and quality practices beyond my professional QA work.'}</p>
+              <div className="project-ledger">{caseStudies(language).map(project => <ProjectCaseStudy key={project.name} project={project} language={language} />)}</div>
+            </section>
+            <section id="competencias" className="content-section">
+              <div className="section-heading"><p>{language === 'pt' ? 'Competências aplicadas' : 'Applied expertise'}</p><h2>{language === 'pt' ? 'Competências técnicas' : 'Technical expertise'}</h2></div>
+              <div className="expertise-grid">{expertise.map(group => <article key={group.category}><h3>{group.category}</h3><p>{group.evidence[language]}</p><ul className="skill-cloud">{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></article>)}</div>
             </section>
 
             <section id={sectionIds.education} className="content-section">
@@ -166,6 +164,13 @@ const UserProfile = () => {
                   <h3>{publication.title}</h3><time>{publication.date}</time><p>{publication.description}</p>
                 </a>
               ))}</div>
+            </section>
+            <section id="contato" className="content-section contact-section">
+              <div className="section-heading"><p>{language === 'pt' ? 'Vamos conversar' : 'Let’s connect'}</p><h2>{language === 'pt' ? 'Contato' : 'Contact'}</h2></div>
+              <p className="projects-intro">{language === 'pt' ? 'Disponível para oportunidades remotas no Brasil e no exterior.' : 'Available for remote opportunities in Brazil and internationally.'}</p>
+              <p>Curitiba, Paraná, {language === 'pt' ? 'Brasil' : 'Brazil'} · UTC−3</p>
+              <div className="hero-actions"><a className="button button-primary" href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalArrow /></a><a className="button button-secondary" href={identity.github} target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a></div>
+              <ResumeDownload language={language} />
             </section>
           </div>
         </div>
