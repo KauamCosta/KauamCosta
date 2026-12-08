@@ -1,0 +1,497 @@
+{
+  "checkedAt": "2026-12-08T07:28:23.863Z",
+  "functionalCommit": "2d91c263f4f79ea780f0aedeb7d15fbade08d719",
+  "productionOrigin": "https://kau.one",
+  "resources": [
+    {
+      "alternates": [
+        {
+          "href": "https://kau.one/pt",
+          "lang": "pt"
+        },
+        {
+          "href": "https://kau.one/en",
+          "lang": "en"
+        },
+        {
+          "href": "https://kau.one/",
+          "lang": "x-default"
+        }
+      ],
+      "bytes": 40013,
+      "cache": "public,max-age=0,must-revalidate",
+      "canonical": "https://kau.one/en",
+      "jsonld": true,
+      "lang": "en",
+      "ogImage": "https://kau.one/og-en.png",
+      "path": "/",
+      "sha256": "c4c732c9d13587c66ce161f6b3b69b642b908674f72e90cdef010f833387bccd",
+      "status": 200,
+      "title": "Kauam Costa | Senior QA Automation Engineer | SDET | Playwright & Robot Framework | TypeScript & Python",
+      "type": "text/html; charset=UTF-8",
+      "url": "https://kau.one/"
+    },
+    {
+      "alternates": [
+        {
+          "href": "https://kau.one/pt",
+          "lang": "pt"
+        },
+        {
+          "href": "https://kau.one/en",
+          "lang": "en"
+        },
+        {
+          "href": "https://kau.one/",
+          "lang": "x-default"
+        }
+      ],
+      "bytes": 41698,
+      "cache": "public,max-age=0,must-revalidate",
+      "canonical": "https://kau.one/pt",
+      "jsonld": true,
+      "lang": "pt-BR",
+      "ogImage": "https://kau.one/og-pt.png",
+      "path": "/pt",
+      "sha256": "bb41c1a94af076645785a9196978f8cf483314421b82682e2ba1b59e7ddea2ca",
+      "status": 200,
+      "title": "Kauam Costa | Analista de QA Sênior | SDET | Automação de Testes | Playwright & Robot Framework | TypeScript & Python",
+      "type": "text/html; charset=UTF-8",
+      "url": "https://kau.one/pt"
+    },
+    {
+      "alternates": [
+        {
+          "href": "https://kau.one/pt",
+          "lang": "pt"
+        },
+        {
+          "href": "https://kau.one/en",
+          "lang": "en"
+        },
+        {
+          "href": "https://kau.one/",
+          "lang": "x-default"
+        }
+      ],
+      "bytes": 40013,
+      "cache": "public,max-age=0,must-revalidate",
+      "canonical": "https://kau.one/en",
+      "jsonld": true,
+      "lang": "en",
+      "ogImage": "https://kau.one/og-en.png",
+      "path": "/en",
+      "sha256": "c4c732c9d13587c66ce161f6b3b69b642b908674f72e90cdef010f833387bccd",
+      "status": 200,
+      "title": "Kauam Costa | Senior QA Automation Engineer | SDET | Playwright & Robot Framework | TypeScript & Python",
+      "type": "text/html; charset=UTF-8",
+      "url": "https://kau.one/en"
+    },
+    {
+      "alternates": [
+        {
+          "href": "https://kau.one/pt",
+          "lang": "pt"
+        },
+        {
+          "href": "https://kau.one/en",
+          "lang": "en"
+        },
+        {
+          "href": "https://kau.one/",
+          "lang": "x-default"
+        }
+      ],
+      "bytes": 41698,
+      "cache": "public,max-age=0,must-revalidate",
+      "canonical": "https://kau.one/pt",
+      "jsonld": true,
+      "lang": "pt-BR",
+      "ogImage": "https://kau.one/og-pt.png",
+      "path": "/pt/",
+      "sha256": "bb41c1a94af076645785a9196978f8cf483314421b82682e2ba1b59e7ddea2ca",
+      "status": 200,
+      "title": "Kauam Costa | Analista de QA Sênior | SDET | Automação de Testes | Playwright & Robot Framework | TypeScript & Python",
+      "type": "text/html; charset=UTF-8",
+      "url": "https://kau.one/pt"
+    },
+    {
+      "alternates": [
+        {
+          "href": "https://kau.one/pt",
+          "lang": "pt"
+        },
+        {
+          "href": "https://kau.one/en",
+          "lang": "en"
+        },
+        {
+          "href": "https://kau.one/",
+          "lang": "x-default"
+        }
+      ],
+      "bytes": 40013,
+      "cache": "public,max-age=0,must-revalidate",
+      "canonical": "https://kau.one/en",
+      "jsonld": true,
+      "lang": "en",
+      "ogImage": "https://kau.one/og-en.png",
+      "path": "/en/",
+      "sha256": "c4c732c9d13587c66ce161f6b3b69b642b908674f72e90cdef010f833387bccd",
+      "status": 200,
+      "title": "Kauam Costa | Senior QA Automation Engineer | SDET | Playwright & Robot Framework | TypeScript & Python",
+      "type": "text/html; charset=UTF-8",
+      "url": "https://kau.one/en"
+    },
+    {
+      "alternates": [],
+      "bytes": 60,
+      "cache": "public,max-age=0,must-revalidate",
+      "jsonld": false,
+      "lang": "",
+      "path": "/robots.txt",
+      "sha256": "c02954cf3e594b8fa9488b3b8f033107543028f6772bc6b0fe9305e116b6e606",
+      "status": 200,
+      "title": "",
+      "type": "text/plain; charset=UTF-8",
+      "url": "https://kau.one/robots.txt"
+    },
+    {
+      "alternates": [],
+      "bytes": 224,
+      "cache": "public,max-age=0,must-revalidate",
+      "jsonld": false,
+      "lang": "",
+      "path": "/sitemap.xml",
+      "sha256": "eea27ff6eb944a03faa3cbd13455e26d6967669f4a9ab0c6c6768c1f1b1af1b1",
+      "status": 200,
+      "title": "",
+      "type": "application/xml",
+      "url": "https://kau.one/sitemap.xml"
+    },
+    {
+      "alternates": [],
+      "bytes": 66936,
+      "cache": "public,max-age=0,must-revalidate",
+      "jsonld": false,
+      "lang": "",
+      "path": "/resumes/Kauam_Costa_Curriculo_PT.pdf",
+      "sha256": "9ce380e4b6c6463c6490a0005359b761d2ac8da65d850833a23128a23aa1a196",
+      "status": 200,
+      "title": "",
+      "type": "application/pdf",
+      "url": "https://kau.one/resumes/Kauam_Costa_Curriculo_PT.pdf"
+    },
+    {
+      "alternates": [],
+      "bytes": 65214,
+      "cache": "public,max-age=0,must-revalidate",
+      "jsonld": false,
+      "lang": "",
+      "path": "/resumes/Kauam_Costa_Resume_EN.pdf",
+      "sha256": "19594bb4ef38934ac29d7f207cfdfa7c668b387a6031d240bd830a6c807dcd5c",
+      "status": 200,
+      "title": "",
+      "type": "application/pdf",
+      "url": "https://kau.one/resumes/Kauam_Costa_Resume_EN.pdf"
+    },
+    {
+      "alternates": [],
+      "bytes": 7972,
+      "cache": "public,max-age=0,must-revalidate",
+      "jsonld": false,
+      "lang": "",
+      "path": "/images/kauam-professional.webp",
+      "sha256": "f46ce1fe4363d5a1e36cb2e1828c8499497b9ddd69911a5aa032f50319094d0a",
+      "status": 200,
+      "title": "",
+      "type": "image/webp",
+      "url": "https://kau.one/images/kauam-professional.webp"
+    },
+    {
+      "alternates": [],
+      "bytes": 49575,
+      "cache": "public,max-age=0,must-revalidate",
+      "jsonld": false,
+      "lang": "",
+      "path": "/og-en.png",
+      "sha256": "249a7cf30885c120104c2f80d8bc3390bd5c375cc867e803fa6a07c99b2332ef",
+      "status": 200,
+      "title": "",
+      "type": "image/png",
+      "url": "https://kau.one/og-en.png"
+    },
+    {
+      "alternates": [],
+      "bytes": 49775,
+      "cache": "public,max-age=0,must-revalidate",
+      "jsonld": false,
+      "lang": "",
+      "path": "/og-pt.png",
+      "sha256": "19f7450b54f53e059c15a603284033c55f2a704a6109489ee71e06762e41ebcc",
+      "status": 200,
+      "title": "",
+      "type": "image/png",
+      "url": "https://kau.one/og-pt.png"
+    }
+  ],
+  "previousSuccessfulCI": {
+    "id": 48010162754,
+    "sha": "88c9077821b89775e09a2f794d0bfed009bb3787",
+    "conclusion": "success",
+    "passed": 90,
+    "skipped": 2,
+    "url": "https://github.com/KauamCosta/KauamCosta/actions/runs/48010162754"
+  },
+  "localTests": {
+    "startTime": "2026-12-08T07:25:19.477Z",
+    "duration": 38297.979999999996,
+    "expected": 90,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "productionTests": {
+    "startTime": "2026-12-08T07:27:06.159Z",
+    "duration": 44129.005,
+    "expected": 90,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "links": {
+    "checkedAt": "2026-12-08T07:22:24.441Z",
+    "results": [
+      {
+        "url": "https://drive.google.com/file/d/1xnu9ZxF4FMfdzzto8wOl4EY98dH3cuuQ/view",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://drive.google.com/file/d/1WbAJIEKY0jgt4ouUoO7Nd06pVWYogYI8/view",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://udemy-certificate.s3.amazonaws.com/image/UC-f04e8296-5719-49c3-a8b2-1ccd604e2b06.jpg",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://udemy-certificate.s3.amazonaws.com/image/UC-30483cdb-f347-49e9-8d1c-d5634cfc56f0.jpg?v=1625581534000",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://udemy-certificate.s3.amazonaws.com/image/UC-fe2e76d3-e664-4bbb-8ec7-8a351d0eefbd.jpg?v=1602263659000",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://www.confea.org.br/midias/uploads-imce/Contecc2019/El%C3%A9trica/JOGO%20DA%20MEMORIA%20PARA%20AUXILIO%20DAS%20PESSOAS%20COM%20DIFICULDADE%20DE%20MEMORIA%20OU%20MAL%20DE%20ALZHEIMER.pdf",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://drive.google.com/file/d/1zKoDsSA9Cz609lFLcmY2U1iOApY7GVEy/view",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://editorapascal.com.br/2020/09/10/livro-engenharia-multidisciplinar-vol-02/",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://drive.google.com/file/d/0B4urygqFd5wKZzFObzYzbjVsMlpBby1ERWlGTFNDaW1sZ0lZ/view?resourcekey=0-lqXpDjMlvgX8_2Bx7lEGLA",
+        "status": 200,
+        "ok": true
+      }
+    ]
+  },
+  "lighthouse": {
+    "mobile": {
+      "url": "https://kau.one/en",
+      "fetchTime": "2026-12-08T07:27:08.997Z",
+      "version": "13.7.0",
+      "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1768.5090999999998,
+          "display": "1.8 s"
+        },
+        "largest-contentful-paint": {
+          "value": 1768.5090999999998,
+          "display": "1.8 s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.02341369896435151,
+          "display": "0.023"
+        }
+      },
+      "labelContentNameScore": 1,
+      "renderBlockingEstimate": "Est savings of 790 ms"
+    },
+    "desktop": {
+      "url": "https://kau.one/en",
+      "fetchTime": "2026-12-08T07:27:16.515Z",
+      "version": "13.7.0",
+      "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "screen": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 524.8935999999999,
+          "display": "0.5 s"
+        },
+        "largest-contentful-paint": {
+          "value": 524.8935999999999,
+          "display": "0.5 s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.01092125698721685,
+          "display": "0.011"
+        }
+      },
+      "labelContentNameScore": 1,
+      "renderBlockingEstimate": "Est savings of 250 ms"
+    }
+  },
+  "githubActions": {
+    "id": 48010611772,
+    "url": "https://github.com/KauamCosta/KauamCosta/actions/runs/48010611772",
+    "sha": "2d91c263f4f79ea780f0aedeb7d15fbade08d719",
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-08T07:26:13Z",
+    "updatedAt": "2026-12-08T07:28:27Z",
+    "passed": 90,
+    "skipped": 2,
+    "logSummary": "90 passed (1.2m); 2 skipped",
+    "jobs": [
+      {
+        "id": 147287342575,
+        "name": "validate",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pnpm/action-setup@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pnpm install --frozen-lockfile",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pnpm lint",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pnpm typecheck",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pnpm build",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pnpm exec playwright install --with-deps chromium firefox webkit",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run pnpm test",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run pnpm/action-setup@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16145985293,
+        "name": "portfolio-quality-evidence",
+        "expired": false,
+        "size": 7849487
+      }
+    ]
+  }
+}
