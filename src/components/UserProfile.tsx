@@ -65,7 +65,7 @@ const UserProfile = ({ initialLanguage = 'en' }: { initialLanguage?: Language })
     <div className="site-shell">
       <a tabIndex={0} className="skip-link" href="#conteudo">{language === "pt" ? "Pular para o conteúdo" : "Skip to content"}</a>
       <header className="topbar">
-        <a className="brand" href="#top" aria-label={language === "pt" ? "Ir para o início" : "Go to the top"}><BrandLogo /></a>
+        <a className="brand" href="#top" aria-label={language === "pt" ? "Kauam Costa — Ir para o início" : "Kauam Costa — Go to the top"}><BrandLogo /></a>
         <nav aria-label={language === "pt" ? "Navegação principal" : "Main navigation"}>
           {navigation.slice(1, 4).map(([label, id]) => <a key={id} href={`#${id}`}>{id === sectionIds.projects ? (language === "pt" ? "Projetos" : "Projects") : id === sectionIds.experience ? (language === "pt" ? "Experiência" : "Experience") : label}</a>)}
         </nav>

@@ -121,7 +121,7 @@ for (const language of ['en', 'pt']) {
       await page.addInitScript(theme => localStorage.setItem('theme-v2', theme), theme);
       await page.goto(`/${language}`);
       await page.locator('.project-entry summary').first().click();
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa']).analyze();
       expect(results.violations).toEqual([]);
     });
   }
